@@ -1,0 +1,348 @@
+<!doctype html>
+<!--
+    LEVITARE | TERAPIAS INTEGRATIVAS
+    Versão: V1 — reorganização técnica (layout e conteúdo preservados)
+
+    GUIA DE MANUTENÇÃO
+    index.html  → textos, seções, links e caminhos das imagens
+    styles.css  → identidade visual, layout, responsividade e efeitos
+    script.js   → menu, animações, indicador de rolagem e janelas
+    assets/     → imagens originais usadas na demonstração
+
+    Antes de alterar IDs, classes ou atributos data-*, consulte CSS e JS.
+    Os caminhos são relativos para funcionar também no GitHub Pages.
+    A página é uma proposta visual; mantenha noindex até a aprovação final.
+-->
+<html lang="pt-BR">
+    <!-- 01. CONFIGURAÇÕES DO SITE | título, idioma, responsividade e arquivos externos -->
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <meta name="robots" content="noindex,nofollow">
+        <title>Levitare — Terapias Integrativas | Proposta visual</title>
+        <link rel="stylesheet" href="styles.css">
+        <script src="script.js" defer></script>
+    </head>
+    <!-- 02. INÍCIO DO DOCUMENTO | acessibilidade e indicador de rolagem -->
+    <body>
+        <a class="skip" href="#main">Ir para o conteúdo</a>
+        <div class="progress" aria-hidden="true">
+        </div>
+        <!-- 03. CABEÇALHO E MENU | links apontam para os IDs das seções; manter aria-controls do menu -->
+        <header>
+            <div class="wrap nav">
+                <a class="brand" href="#inicio" aria-label="Levitare, início"><img src="assets/logo.png" alt=""><span class="wordmark"><strong>LEVITARE</strong><span>TERAPIAS INTEGRATIVAS</span></span></a>
+                <button class="menu" aria-expanded="false" aria-controls="navlinks">Menu ☰</button>
+                <nav class="navlinks" id="navlinks" aria-label="Navegação principal">
+                    <a href="#sobre">Sobre</a>
+                    <a href="#atendimentos">Atendimentos</a>
+                    <a href="#espaco">O espaço</a>
+                    <a href="#cursos">Cursos</a>
+                    <a href="#presente">Vale-presente</a>
+                    <a href="#contato">Contato</a>
+                </nav>
+                <a class="btn" href="#agendar">Agendar <span class="arrow">↗</span></a>
+            </div>
+        </header>
+        <main id="main">
+            <!-- 04. HERO | título, texto de abertura e foto da Maria Júlia -->
+            <section class="hero" id="inicio">
+                <div class="hero-copy">
+                    <div class="eyebrow">Massoterapia · Blumenau, SC</div>
+                    <h1>Cuidado que<br>começa com<br><em>a escuta.</em></h1>
+                    <p class="lede">Terapias integrativas e massoterapia. Um atendimento pensado para as necessidades do seu corpo, respeitando a sua história.</p>
+                    <a class="btn light" href="#agendar">Conheça o atendimento <span class="arrow">↗</span></a>
+                    <p class="small">Presencial · Individualizado · Com hora marcada</p>
+                </div>
+                <div class="hero-art">
+                    <div class="portrait-shell">
+                        <img class="hero-portrait" src="assets/maria-julia.jpg" alt="Retrato profissional da massoterapeuta Maria Júlia">
+                        <div class="portrait-caption">
+                            <b>Maria Júlia</b>
+                            <span>Massoterapeuta</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- 05. RESUMO DO ATENDIMENTO | preço e duração também aparecem em #agendar e no FAQ -->
+            <div class="strip">
+                <div class="wrap">
+                    <div>
+                        <strong>R$ 170</strong>
+                        <span>Valor único por sessão</span>
+                    </div>
+                    <div>
+                        <strong>1h a 1h20</strong>
+                        <span>Tempo de atendimento</span>
+                    </div>
+                    <div>
+                        <strong>Cuidado individual</strong>
+                        <span>Técnicas definidas conforme a necessidade</span>
+                    </div>
+                </div>
+            </div>
+            <!-- 06. SOBRE A PROFISSIONAL | apresentação e abordagem -->
+            <section class="section" id="sobre">
+                <div class="wrap intro-grid reveal">
+                    <div>
+                        <div class="eyebrow">A essência da Levitare</div>
+                        <h2>Seu corpo merece <em>ser ouvido.</em></h2>
+                        <img class="mark" src="assets/logo.png" alt="">
+                    </div>
+                    <div class="right">
+                        <p class="lede">Nem sempre o cuidado começa pelo local do desconforto. Na Levitare, começa por compreender o que você sente, como é sua rotina e o que você busca no atendimento.</p>
+                        <p class="lede">Maria Júlia atua com massoterapia e técnicas integrativas, combinando diferentes recursos conforme a necessidade de cada pessoa. A conversa faz parte do atendimento, desde o primeiro contato.</p>
+                        <a class="text-link" href="#agendar">Entenda como funciona <span>↗</span></a>
+                    </div>
+                </div>
+            </section>
+            <!-- 07. NECESSIDADES ATENDIDAS | cada .need representa uma linha -->
+            <section class="section needs" id="atendimentos">
+                <div class="wrap reveal">
+                    <div class="heading">
+                        <div>
+                            <div class="eyebrow">Para além do relaxamento</div>
+                            <h2>O que traz você até aqui?</h2>
+                        </div>
+                        <p class="lede">Cada pessoa chega com uma história diferente. Conheça algumas queixas que podem motivar a procura pelo atendimento.</p>
+                    </div>
+                    <div class="need-list">
+                        <article class="need">
+                            <span class="num">01.</span>
+                            <h3>Dores e tensões corporais</h3>
+                            <p>Desconfortos na lombar, cervical, região torácica e tensões musculares.</p>
+                        </article>
+                        <article class="need">
+                            <span class="num">02.</span>
+                            <h3>Movimento e rotina</h3>
+                            <p>Queixas relacionadas à atividade física e às exigências do dia a dia.</p>
+                        </article>
+                        <article class="need">
+                            <span class="num">03.</span>
+                            <h3>Bem-estar e descanso</h3>
+                            <p>Momentos de estresse, necessidade de relaxamento e cuidado corporal.</p>
+                        </article>
+                        <article class="need">
+                            <span class="num">04.</span>
+                            <h3>Cuidado complementar</h3>
+                            <p>Outras necessidades podem ser conversadas com a profissional para avaliar a adequação da massoterapia.</p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+            <!-- 08. TÉCNICAS | cada <details> contém um título e uma descrição; expansão nativa do HTML -->
+            <section class="section tech">
+                <div class="wrap reveal">
+                    <div class="left">
+                        <div class="eyebrow">Recursos terapêuticos</div>
+                        <h2>Mais de uma técnica. <em>Um só cuidado.</em></h2>
+                        <p class="lede">Você não precisa escolher um procedimento antes de agendar. As técnicas são selecionadas de acordo com sua necessidade.</p>
+                        <p class="small">O valor da sessão é o mesmo, independentemente das técnicas utilizadas.</p>
+                    </div>
+                    <div class="accordion">
+                        <details open>
+                            <summary>Massagem relaxante</summary>
+                            <p>Toques e movimentos voltados ao relaxamento e conforto corporal.</p>
+                        </details>
+                        <details>
+                            <summary>Massagem desportiva</summary>
+                            <p>Abordagem manual voltada às necessidades de quem pratica atividade física.</p>
+                        </details>
+                        <details>
+                            <summary>Liberação miofascial</summary>
+                            <p>Recurso manual utilizado conforme a necessidade e a avaliação profissional.</p>
+                        </details>
+                        <details>
+                            <summary>Ventosaterapia</summary>
+                            <p>Aplicação de ventosas como técnica complementar, quando adequada ao atendimento.</p>
+                        </details>
+                        <details>
+                            <summary>Mobilização neural</summary>
+                            <p>Movimentos específicos que podem compor a abordagem individualizada.</p>
+                        </details>
+                        <details>
+                            <summary>Outras técnicas integrativas</summary>
+                            <p>Energia muscular, alinhamento e descompressão podem integrar a sessão conforme a necessidade.</p>
+                        </details>
+                    </div>
+                </div>
+            </section>
+            <!-- 09. ESPAÇO | substituir os arquivos da pasta assets quando chegarem as fotos originais; preservar .gallery-item -->
+            <section class="section space" id="espaco">
+                <div class="wrap reveal">
+                    <div>
+                        <div class="eyebrow">O espaço Levitare</div>
+                        <h2>Um lugar para <em>desacelerar.</em></h2>
+                        <p class="lede">A natureza, a luz e os detalhes do ambiente fazem parte da experiência de cuidado. Um espaço preparado para receber você com tranquilidade.</p>
+                        <a class="text-link" href="#contato">Conheça o atendimento <span>↗</span></a>
+                    </div>
+                    <div class="gallery">
+                        <button class="gallery-item" type="button" aria-label="Ampliar fotografia da sala de atendimento"><img src="assets/espaco-atendimento.jpg" alt="Maca e parede verde com logotipo da Levitare"></button>
+                        <button class="gallery-item" type="button" aria-label="Ampliar fotografia do espaço"><img src="assets/espaco-detalhes.jpg" alt="Detalhes de madeira e plantas no espaço Levitare"></button>
+                        <span class="gallery-note">O ambiente real da Levitare · imagens extraídas do vídeo fornecido</span>
+                    </div>
+                </div>
+            </section>
+            <!-- 10. AGENDAMENTO E VALORES | manter o contato pelo WhatsApp; revisar preço e duração em todos os pontos -->
+            <section class="section session" id="agendar">
+                <div class="wrap reveal">
+                    <div>
+                        <div class="eyebrow">Atendimento humanizado</div>
+                        <h2>Tudo começa com uma conversa.</h2>
+                        <div class="steps">
+                            <div class="step">
+                                <b>01.</b>
+                                <div>
+                                    <strong>Entre em contato</strong>
+                                    <p>Fale diretamente com Maria Júlia pelo WhatsApp.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <b>02.</b>
+                                <div>
+                                    <strong>Conte o que procura</strong>
+                                    <p>Tire suas dúvidas e converse sobre o atendimento.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <b>03.</b>
+                                <div>
+                                    <strong>Combine seu horário</strong>
+                                    <p>Escolham juntos a disponibilidade para sua sessão presencial.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <aside class="price">
+                        <div class="eyebrow">Seu momento de cuidado</div>
+                        <div class="amount">
+                            <small>R$</small>
+                            170
+                        </div>
+                        <strong>Uma sessão · 1h a 1h20</strong>
+                        <p>Valor único por atendimento. PIX, dinheiro e cartão de crédito. Parcelamento em até 12x com taxa do cartão.</p>
+                        <a class="btn" href="https://wa.me/5547991185439?text=Ol%C3%A1%21%20Gostaria%20de%20saber%20sobre%20o%20atendimento%20da%20Levitare." target="_blank" rel="noopener noreferrer">Consultar disponibilidade <span class="arrow">↗</span></a>
+                    </aside>
+                </div>
+            </section>
+            <!-- 11. CURSOS | proposta provisória; o botão abre #courseDialog -->
+            <section class="section course" id="cursos">
+                <div class="wrap reveal">
+                    <div>
+                        <div class="eyebrow">Uma nova frente da Levitare</div>
+                        <h2>Aprender também <em>é cuidar.</em></h2>
+                        <p class="lede">Um espaço dedicado ao conhecimento, à troca de experiências e aos futuros cursos da Levitare Terapias Integrativas.</p>
+                        <button type="button" class="btn light" data-dialog="courseDialog">Conhecer a proposta <span class="arrow">↗</span></button>
+                    </div>
+                    <div class="course-mark">
+                        <div>
+                            <img src="assets/logo.png" alt="">
+                            <div class="word">LEVITARE</div>
+                            <span>Educação · Em desenvolvimento</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- 12. VALE-PRESENTE | representação visual e link de solicitação -->
+            <section class="section gift" id="presente">
+                <div class="wrap reveal">
+                    <div class="voucher-stage">
+                        <div class="voucher">
+                            <img src="assets/logo.png" alt="">
+                            <div class="v-name">LEVITARE</div>
+                            <h3>Vale-massagem</h3>
+                            <p>Uma sessão de massagem terapêutica</p>
+                            <div class="v-foot">Um presente com significado</div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="eyebrow">Um gesto de cuidado</div>
+                        <h2>Presenteie alguém com <em>tempo.</em></h2>
+                        <p class="lede">Um momento para cuidar de si pode ser um presente especial. Solicite um vale-massagem e combine as condições de entrega e utilização diretamente com a Maria Júlia.</p>
+                        <a class="btn" href="https://wa.me/5547991185439?text=Ol%C3%A1%21%20Gostaria%20de%20saber%20mais%20sobre%20o%20vale-massagem." target="_blank" rel="noopener noreferrer">Solicitar vale-presente <span class="arrow">↗</span></a>
+                        <p class="small voucher-note">Ilustração de apresentação do vale, não um voucher emitido.</p>
+                    </div>
+                </div>
+            </section>
+            <!-- 13. PERGUNTAS FREQUENTES | editar ou adicionar blocos <details> -->
+            <section class="section faq">
+                <div class="wrap reveal">
+                    <div>
+                        <div class="eyebrow">Antes da sua sessão</div>
+                        <h2>Dúvidas frequentes.</h2>
+                    </div>
+                    <div class="accordion">
+                        <details>
+                            <summary>Preciso escolher uma técnica?</summary>
+                            <p>Não. Maria Júlia conversa com você e define a abordagem de acordo com a sua necessidade.</p>
+                        </details>
+                        <details>
+                            <summary>Quanto custa e quanto dura a sessão?</summary>
+                            <p>R$ 170, com duração de 1h a 1h20.</p>
+                        </details>
+                        <details>
+                            <summary>Como funciona o agendamento?</summary>
+                            <p>O agendamento é combinado diretamente com Maria Júlia pelo WhatsApp.</p>
+                        </details>
+                        <details>
+                            <summary>Quais são as formas de pagamento?</summary>
+                            <p>PIX, dinheiro e cartão de crédito, com parcelamento em até 12x mediante taxa do cartão.</p>
+                        </details>
+                        <details>
+                            <summary>E se eu estiver com sintomas gripais?</summary>
+                            <p>Avise a profissional para combinar a remarcação do atendimento.</p>
+                        </details>
+                    </div>
+                </div>
+            </section>
+            <!-- 14. CONTATO | atualizar telefone e todos os links wa.me caso o número mude -->
+            <section class="section contact" id="contato">
+                <div class="wrap reveal">
+                    <div class="eyebrow">Levitare Terapias Integrativas</div>
+                    <h2>O primeiro passo é uma conversa.</h2>
+                    <p class="lede">Atendimento presencial em Blumenau, SC, mediante agendamento. Fale com Maria Júlia para conhecer a proposta e combinar o seu horário.</p>
+                    <div class="contact-links">
+                        <a class="btn" href="https://wa.me/5547991185439" target="_blank" rel="noopener noreferrer">Conversar pelo WhatsApp <span class="arrow">↗</span></a>
+                        <a class="text-link" href="https://www.instagram.com/levitareterapias/" target="_blank" rel="noopener noreferrer">@levitareterapias <span>↗</span></a>
+                    </div>
+                    <p class="small">(47) 99118-5439 · Localização informada no agendamento</p>
+                </div>
+            </section>
+        </main>
+        <!-- 15. RODAPÉ | links rápidos e indicação de versão demonstrativa -->
+        <footer>
+            <div class="wrap">
+                <div class="top">
+                    <a class="brand" href="#inicio"><img src="assets/logo.png" alt=""><span class="wordmark"><strong>LEVITARE</strong><span>TERAPIAS INTEGRATIVAS</span></span></a>
+                    <div class="links">
+                        <a href="#atendimentos">Atendimentos</a>
+                        <a href="#cursos">Cursos</a>
+                        <a href="#presente">Vale-presente</a>
+                        <a href="#contato">Contato</a>
+                    </div>
+                </div>
+                <div class="bottom">
+                    <span>Levitare · Blumenau, SC</span>
+                    <span>Proposta visual para aprovação · Conteúdo sujeito a revisão</span>
+                </div>
+            </div>
+        </footer>
+        <!-- 16. WHATSAPP FLUTUANTE | link direto para contato -->
+        <a class="wa-float" href="https://wa.me/5547991185439" target="_blank" rel="noopener noreferrer" aria-label="Falar com Levitare pelo WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.4 7.6L3 20.5l1.4-5.1A8.5 8.5 0 1 1 20.5 11.6Z"/><path d="M8.5 7.7c-.8 0-1.4.9-1.4 1.8 0 2.6 3.7 6.1 6.4 6.1 1 0 1.7-.5 2-1.4l-2.3-1.3-1 1c-1.6-.6-2.8-1.8-3.4-3.3l1-1-1.3-1.9Z"/></svg></a>
+        <!-- 17. JANELA DE CURSOS | manter ID e data-dialog correspondentes -->
+        <dialog id="courseDialog">
+            <button type="button" class="close" aria-label="Fechar">×</button>
+            <div class="inner">
+                <div class="eyebrow">Levitare · Educação</div>
+                <h2>Conhecimento em construção.</h2>
+                <p>Esta área é uma prévia da futura apresentação dos cursos. Formato, conteúdo, datas, investimento e certificação serão definidos pela Levitare.</p>
+                <a class="btn" href="https://wa.me/5547991185439?text=Ol%C3%A1%21%20Gostaria%20de%20receber%20informa%C3%A7%C3%B5es%20sobre%20os%20cursos%20da%20Levitare." target="_blank" rel="noopener noreferrer">Consultar informações <span class="arrow">↗</span></a>
+            </div>
+        </dialog>
+        <!-- 18. GALERIA AMPLIADA | controlada por script.js; preservar ID e botão .close -->
+        <dialog class="lightbox" id="galleryDialog">
+            <button class="close" type="button" aria-label="Fechar fotografia">×</button>
+            <img alt="Fotografia ampliada do espaço">
+        </dialog>
+    </body>
+</html>

@@ -1,0 +1,1410 @@
+/*
+ * LEVITARE | FOLHA DE ESTILOS
+ * Organização: base → componentes → seções → interações → responsividade.
+ * Para mudar a paleta, comece pelas variáveis em :root. Alguns tons de
+ * contraste e decoração são específicos das seções e estão comentados abaixo.
+ * Evite modificar nomes de classes sem conferir index.html e script.js.
+ */
+
+/* ==========================================================================
+   01. TOKENS DA MARCA | cores, fontes e margem lateral global
+   ========================================================================== */
+
+:root {
+    --ink: #27382a;
+    --green: #596c50;
+    --forest: #354737;
+    --deep: #29392d;
+    --cream: #f6f1e2;
+    --paper: #fbf8ef;
+    --gold: #ddc17e;
+    --muted: #576351;
+    --line: #d9d8c7;
+    --serif: Georgia,"Times New Roman",serif;
+    --sans: Arial,Helvetica,sans-serif;
+    --gutter: clamp(22px,6vw,100px);
+}
+
+
+/* ==========================================================================
+   02. RESET E ESTILOS BASE | regras globais e acessibilidade
+   ========================================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 16px/1.65 var(--sans);
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+button,a {
+    touch-action: manipulation;
+}
+
+a:focus-visible,button:focus-visible,summary:focus-visible {
+    outline: 3px solid #b58230;
+    outline-offset: 5px;
+}
+
+h1,h2,h3,p {
+    margin: 0;
+}
+
+h1,h2,h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    letter-spacing: -.045em;
+    line-height: 1.08;
+}
+
+h1 {
+    font-size: clamp(57px,6.25vw,102px);
+}
+
+h2 {
+    font-size: clamp(40px,4.5vw,70px);
+}
+
+h3 {
+    font-size: clamp(24px,2.5vw,35px);
+}
+
+em {
+    font-weight: 400;
+}
+
+
+/* ==========================================================================
+   03. COMPONENTES COMPARTILHADOS | rótulos, containers, botões e links
+   ========================================================================== */
+
+.eyebrow {
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    line-height: 1.6;
+}
+
+.eyebrow:before {
+    content: "";
+    display: inline-block;
+    width: 24px;
+    height: 1px;
+    background: currentColor;
+    vertical-align: middle;
+    margin-right: 11px;
+}
+
+.wrap {
+    max-width: 1500px;
+    margin: auto;
+    padding-inline: var(--gutter);
+}
+
+.section {
+    padding-block: clamp(68px,8vw,122px);
+}
+
+.lede {
+    font-size: clamp(16px,1.4vw,19px);
+    color: var(--muted);
+    max-width: 565px;
+    line-height: 1.75;
+}
+
+.btn {
+    display: inline-flex;
+    gap: 24px;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid var(--forest);
+    background: var(--forest);
+    color: white;
+    padding: 15px 22px;
+    min-height: 52px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: background .2s,transform .2s;
+    max-width: 100%;
+    text-align: left;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    background: var(--deep);
+}
+
+.btn.light {
+    color: var(--deep);
+    background: var(--cream);
+    border-color: var(--cream);
+}
+
+.btn.light:hover {
+    background: var(--gold);
+}
+
+.btn.ghost {
+    color: var(--ink);
+    background: transparent;
+    border-color: var(--line);
+}
+
+.arrow {
+    font-size: 21px;
+    font-weight: 400;
+    line-height: 1;
+}
+
+.text-link {
+    display: inline-flex;
+    gap: 14px;
+    align-items: center;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 5px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.small {
+    font-size: 12px;
+    letter-spacing: .04em;
+}
+
+.skip {
+    position: absolute;
+    left: 8px;
+    top: -100px;
+    background: white;
+    padding: 12px;
+    z-index: 100;
+}
+
+.skip:focus {
+    top: 8px;
+}
+
+
+/* ==========================================================================
+   04. CABEÇALHO E MENU
+   ========================================================================== */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    min-height: 83px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    flex-shrink: 0;
+}
+
+.brand img {
+    width: 44px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.wordmark {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+}
+
+.wordmark strong {
+    font: 22px var(--serif);
+    letter-spacing: .23em;
+}
+
+.wordmark span {
+    font-size: 8px;
+    letter-spacing: .21em;
+    margin-top: 6px;
+}
+
+.navlinks {
+    display: flex;
+    gap: clamp(18px,2.3vw,36px);
+    font-size: 13px;
+    align-items: center;
+}
+
+.navlinks a:hover,.navlinks a.active {
+    color: var(--green);
+    text-decoration: underline;
+    text-underline-offset: 7px;
+}
+
+.nav .btn {
+    min-height: 45px;
+    padding: 10px 16px;
+    gap: 18px;
+}
+
+.menu {
+    display: none;
+    background: none;
+    border: 1px solid var(--line);
+    color: var(--ink);
+    padding: 9px 13px;
+}
+
+
+/* ==========================================================================
+   05. HERO | foto, composição e detalhes decorativos
+   ========================================================================== */
+
+.hero {
+    display: grid;
+    grid-template-columns: 1.12fr .88fr;
+    min-height: 680px;
+    background: var(--forest);
+    color: var(--cream);
+    overflow: hidden;
+    position: relative;
+}
+
+.hero:before,.hero:after {
+    content: "";
+    position: absolute;
+    border: 1px solid #ddc17e2a;
+    width: 680px;
+    height: 680px;
+    border-radius: 50%;
+    left: -420px;
+    top: 260px;
+    pointer-events: none;
+}
+
+.hero:after {
+    width: 760px;
+    height: 760px;
+    left: -460px;
+    top: 220px;
+}
+
+.hero-copy {
+    position: relative;
+    z-index: 2;
+    align-self: center;
+    padding: 65px 26px 72px var(--gutter);
+    max-width: 800px;
+}
+
+.hero .eyebrow {
+    color: var(--gold);
+    margin-bottom: 24px;
+}
+
+.hero h1 em {
+    color: var(--gold);
+}
+
+.hero .lede {
+    color: #eee8d9;
+    margin: 24px 0 30px;
+    max-width: 460px;
+}
+
+.hero .small {
+    margin-top: 18px;
+    color: #d8dbcb;
+}
+
+.hero-art {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 50px clamp(20px,4vw,72px) 56px 0;
+}
+
+.hero-portrait {
+    width: 100%;
+    height: 100%;
+    max-height: 620px;
+    object-fit: cover;
+    object-position: center 38%;
+    border-radius: 48% 48% 3px 3px / 34% 34% 3px 3px;
+    position: relative;
+    z-index: 1;
+}
+
+.portrait-shell {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    max-width: 535px;
+    min-height: 490px;
+}
+
+.portrait-shell:before {
+    content: "";
+    position: absolute;
+    inset: -12px 13px 13px -13px;
+    border: 1px solid #ddc17e9e;
+    border-radius: 48% 48% 3px 3px / 34% 34% 3px 3px;
+}
+
+.portrait-caption {
+    position: absolute;
+    z-index: 2;
+    bottom: 19px;
+    left: -22px;
+    background: var(--cream);
+    color: var(--ink);
+    padding: 15px 23px;
+    border-left: 3px solid var(--gold);
+}
+
+.portrait-caption b {
+    font: 24px var(--serif);
+}
+
+.portrait-caption span {
+    display: block;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .16em;
+}
+
+
+/* ==========================================================================
+   06. RESUMO DO ATENDIMENTO
+   ========================================================================== */
+
+.strip {
+    background: var(--cream);
+    border-bottom: 1px solid var(--line);
+}
+
+.strip .wrap {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    padding-block: 24px;
+}
+
+.strip div div {
+    padding: 2px 24px;
+    border-left: 1px solid var(--line);
+}
+
+.strip div div:first-child {
+    border: 0;
+    padding-left: 0;
+}
+
+.strip strong {
+    font: 25px var(--serif);
+    display: block;
+}
+
+.strip span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+
+/* ==========================================================================
+   07. SOBRE A PROFISSIONAL
+   ========================================================================== */
+
+.intro-grid {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: clamp(36px,9vw,145px);
+    align-items: start;
+}
+
+.intro-grid .eyebrow {
+    margin-bottom: 22px;
+    color: var(--green);
+}
+
+.intro-grid h2 {
+    margin-bottom: 24px;
+}
+
+.intro-grid .right {
+    padding-top: 35px;
+}
+
+.intro-grid .right p+p {
+    margin-top: 16px;
+}
+
+.intro-grid .text-link {
+    margin-top: 23px;
+}
+
+.mark {
+    width: 96px;
+    margin: 24px 0 0;
+    opacity: .8;
+}
+
+
+/* ==========================================================================
+   08. NECESSIDADES ATENDIDAS
+   ========================================================================== */
+
+.needs {
+    background: #eae9d8;
+}
+
+.needs .heading {
+    display: grid;
+    grid-template-columns: 1.15fr .85fr;
+    gap: 40px;
+    align-items: end;
+    margin-bottom: 38px;
+}
+
+.needs .heading h2 {
+    margin-top: 14px;
+}
+
+.need-list {
+    border-top: 1px solid #aeb8a3;
+}
+
+.need {
+    display: grid;
+    grid-template-columns: 62px 1fr 1fr;
+    align-items: center;
+    gap: 24px;
+    padding: 23px 0;
+    border-bottom: 1px solid #aeb8a3;
+}
+
+.need .num {
+    font: 20px var(--serif);
+    color: var(--green);
+}
+
+.need h3 {
+    font-size: clamp(23px,2.5vw,33px);
+}
+
+.need p {
+    font-size: 15px;
+    color: var(--muted);
+}
+
+
+/* ==========================================================================
+   09. TÉCNICAS E ACORDEÕES | details/summary também usados no FAQ
+   ========================================================================== */
+
+.tech .wrap {
+    display: grid;
+    grid-template-columns: .85fr 1.15fr;
+    gap: clamp(35px,8vw,120px);
+}
+
+.tech h2 {
+    margin: 17px 0 20px;
+}
+
+.tech .left .small {
+    margin-top: 27px;
+    border-left: 2px solid var(--gold);
+    padding-left: 16px;
+}
+
+.accordion {
+    border-top: 1px solid var(--line);
+}
+
+details {
+    border-bottom: 1px solid var(--line);
+}
+
+summary {
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer;
+    padding: 23px 0;
+    font: 25px var(--serif);
+}
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
+summary:after {
+    content: "+";
+    font: 23px var(--sans);
+    color: var(--green);
+    transition: transform .2s;
+}
+
+details[open] summary:after {
+    transform: rotate(45deg);
+}
+
+details p {
+    color: var(--muted);
+    font-size: 15px;
+    padding: 0 30px 22px 0;
+}
+
+
+/* ==========================================================================
+   10. ESPAÇO E GALERIA
+   ========================================================================== */
+
+.space {
+    background: var(--deep);
+    color: var(--cream);
+    overflow: hidden;
+}
+
+.space .wrap {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: clamp(25px,6vw,90px);
+    align-items: center;
+}
+
+.space .eyebrow {
+    color: var(--gold);
+}
+
+.space h2 {
+    margin: 17px 0 22px;
+}
+
+.space p {
+    color: #dce1d3;
+}
+
+.space .gallery {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 13px;
+    align-items: center;
+}
+
+.gallery button {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    overflow: hidden;
+    text-align: left;
+    position: relative;
+    color: white;
+}
+
+.gallery img {
+    width: 100%;
+    height: 460px;
+    object-fit: cover;
+    transition: transform .4s;
+}
+
+.gallery button:nth-child(2) img {
+    height: 345px;
+}
+
+.gallery button:hover img {
+    transform: scale(1.04);
+}
+
+.gallery button:after {
+    content: "＋";
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    background: #29392dce;
+    padding: 4px 12px;
+    font-size: 20px;
+}
+
+.gallery-note {
+    grid-column: 1/-1;
+    font-size: 11px;
+    letter-spacing: .07em;
+    color: #d8ddcf;
+}
+
+.space .text-link {
+    margin-top: 22px;
+    color: var(--gold);
+}
+
+
+/* ==========================================================================
+   11. AGENDAMENTO E VALORES
+   ========================================================================== */
+
+.session .wrap {
+    display: grid;
+    grid-template-columns: 1fr .83fr;
+    gap: clamp(32px,8vw,110px);
+    align-items: center;
+}
+
+.session h2 {
+    margin: 16px 0 28px;
+}
+
+.steps {
+    display: grid;
+    gap: 16px;
+}
+
+.step {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 15px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 17px;
+}
+
+.step b {
+    font: 24px var(--serif);
+    color: var(--green);
+}
+
+.step strong {
+    display: block;
+    font-size: 16px;
+}
+
+.step p {
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 3px;
+}
+
+.price {
+    background: var(--cream);
+    border: 1px solid #d9d5bf;
+    padding: clamp(30px,4vw,62px);
+    position: relative;
+}
+
+.price:before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border: 1px solid #d9d5bf;
+    pointer-events: none;
+}
+
+.price .amount {
+    font: clamp(65px,7vw,98px)/1 var(--serif);
+    margin: 21px 0 8px;
+    letter-spacing: -.07em;
+}
+
+.price .amount small {
+    font-size: 30px;
+    letter-spacing: 0;
+}
+
+.price p {
+    margin: 16px 0;
+    color: var(--muted);
+}
+
+.price .btn {
+    margin-top: 8px;
+}
+
+
+/* ==========================================================================
+   12. CURSOS
+   ========================================================================== */
+
+.course {
+    background: var(--green);
+    color: var(--cream);
+    position: relative;
+    overflow: hidden;
+}
+
+.course .wrap {
+    display: grid;
+    grid-template-columns: 1.15fr .85fr;
+    gap: 60px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+
+.course h2 {
+    margin: 14px 0 23px;
+}
+
+.course .eyebrow {
+    color: var(--gold);
+}
+
+.course .lede {
+    color: var(--cream);
+    margin-bottom: 24px;
+}
+
+.course-mark {
+    position: relative;
+    min-height: 310px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #ddc17e70;
+    border-radius: 50% 50% 3px 3px / 50% 50% 3px 3px;
+}
+
+.course-mark img {
+    width: 116px;
+    opacity: .9;
+}
+
+.course-mark .word {
+    font: 29px var(--serif);
+    letter-spacing: .17em;
+    text-align: center;
+}
+
+.course-mark span {
+    display: block;
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--gold);
+}
+
+
+/* ==========================================================================
+   13. VALE-PRESENTE
+   ========================================================================== */
+
+.gift .wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(36px,8vw,110px);
+    align-items: center;
+}
+
+.gift h2 {
+    margin: 14px 0 20px;
+}
+
+.gift .btn {
+    margin-top: 22px;
+}
+
+.voucher-stage {
+    background: #e9e4d3;
+    padding: clamp(24px,4vw,64px);
+    position: relative;
+    overflow: hidden;
+    min-height: 360px;
+    display: grid;
+    place-items: center;
+}
+
+.voucher {
+    width: 100%;
+    max-width: 470px;
+    background: var(--forest);
+    color: var(--cream);
+    text-align: center;
+    padding: 28px 20px;
+    outline: 1px solid var(--gold);
+    outline-offset: -10px;
+    box-shadow: 0 17px 36px #29392d25;
+    transform: rotate(-4deg);
+}
+
+.voucher img {
+    width: 52px;
+    margin: 0 auto 12px;
+}
+
+.voucher .v-name {
+    font: 14px var(--serif);
+    letter-spacing: .22em;
+}
+
+.voucher h3 {
+    font-size: clamp(30px,4vw,48px);
+    color: var(--gold);
+    margin: 18px 0 7px;
+}
+
+.voucher p {
+    font-size: 13px;
+}
+
+.voucher .v-foot {
+    margin-top: 23px;
+    letter-spacing: .16em;
+    font-size: 9px;
+    text-transform: uppercase;
+}
+
+.voucher-note {
+    margin-top: 15px;
+    color: var(--muted);
+}
+
+/* ==========================================================================
+   14. PERGUNTAS FREQUENTES
+   ========================================================================== */
+
+.faq {
+    background: var(--cream);
+}
+
+.faq .wrap {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: clamp(30px,8vw,110px);
+}
+
+.faq h2 {
+    margin-top: 15px;
+}
+
+.faq summary {
+    font-size: 22px;
+}
+
+
+/* ==========================================================================
+   15. CONTATO
+   ========================================================================== */
+
+.contact {
+    text-align: center;
+}
+
+.contact .eyebrow {
+    color: var(--green);
+}
+
+.contact h2 {
+    margin: 16px auto 20px;
+    max-width: 850px;
+}
+
+.contact .lede {
+    margin: 0 auto 25px;
+}
+
+.contact .contact-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+.contact .small {
+    margin-top: 22px;
+    color: var(--muted);
+}
+
+
+/* ==========================================================================
+   16. RODAPÉ
+   ========================================================================== */
+
+footer {
+    background: var(--deep);
+    color: var(--cream);
+    padding: 45px 0 22px;
+}
+
+footer .top {
+    display: flex;
+    justify-content: space-between;
+    gap: 28px;
+    align-items: start;
+}
+
+footer .brand img {
+    width: 42px;
+}
+
+footer .brand strong {
+    color: var(--gold);
+}
+
+footer .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    font-size: 13px;
+}
+
+footer .bottom {
+    display: flex;
+    gap: 20px;
+    justify-content: space-between;
+    border-top: 1px solid #ffffff29;
+    margin-top: 30px;
+    padding-top: 18px;
+    font-size: 11px;
+    color: #cbd2c5;
+}
+
+
+/* ==========================================================================
+   17. BOTÃO FLUTUANTE DE WHATSAPP
+   ========================================================================== */
+
+.wa-float {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    z-index: 20;
+    background: var(--forest);
+    color: white;
+    width: 52px;
+    height: 52px;
+    border: 1px solid #fff5;
+    border-radius: 50%;
+    box-shadow: 0 6px 25px #0002;
+    display: grid;
+    place-items: center;
+}
+
+.wa-float svg {
+    width: 25px;
+    height: 25px;
+}
+
+.wa-float:hover {
+    background: var(--green);
+}
+
+
+/* ==========================================================================
+   18. INDICADOR DE ROLAGEM
+   ========================================================================== */
+
+.progress {
+    position: fixed;
+    z-index: 40;
+    height: 2px;
+    background: var(--gold);
+    top: 0;
+    left: 0;
+    width: 0;
+    pointer-events: none;
+}
+
+
+/* ==========================================================================
+   19. JANELAS E GALERIA AMPLIADA
+   ========================================================================== */
+
+dialog {
+    border: 0;
+    padding: 0;
+    background: var(--paper);
+    color: var(--ink);
+    max-width: min(90vw,680px);
+    width: 100%;
+    box-shadow: 0 20px 70px #0004;
+}
+
+dialog::backdrop {
+    background: #1d2d23cc;
+}
+
+dialog .inner {
+    padding: clamp(24px,5vw,52px);
+}
+
+dialog h2 {
+    font-size: 42px;
+    margin: 12px 0 18px;
+}
+
+dialog p {
+    margin-bottom: 20px;
+    color: var(--muted);
+}
+
+.close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 38px;
+    height: 38px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    font-size: 24px;
+    line-height: 1;
+}
+
+.lightbox {
+    width: auto;
+    max-width: 90vw;
+    background: transparent;
+    overflow: visible;
+}
+
+.lightbox img {
+    max-height: 82vh;
+    max-width: 90vw;
+    object-fit: contain;
+}
+
+.lightbox .close {
+    right: 8px;
+    top: 8px;
+}
+
+
+/* ==========================================================================
+   20. ANIMAÇÕES DE ENTRADA | depende das classes .js e .in aplicadas pelo script
+   ========================================================================== */
+
+.js .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity .7s ease,transform .7s ease;
+}
+
+.js .reveal.in {
+    opacity: 1;
+    transform: none;
+}
+
+
+/* ==========================================================================
+   21. RESPONSIVIDADE | tablet e telas intermediárias (até 1050px)
+   ========================================================================== */
+
+@media (max-width:1050px) {
+    .navlinks {
+        gap: 16px;
+    }
+
+    .nav .btn {
+        display: none;
+    }
+
+    .hero {
+        min-height: 570px;
+    }
+
+    .hero-copy {
+        padding-top: 45px;
+        padding-bottom: 45px;
+    }
+
+    .portrait-shell {
+        min-height: 430px;
+    }
+
+    .hero-art {
+        padding-top: 35px;
+        padding-bottom: 35px;
+    }
+
+    .need {
+        grid-template-columns: 38px 1fr 1fr;
+    }
+
+    .gallery img {
+        height: 370px;
+    }
+
+    .gallery button:nth-child(2) img {
+        height: 290px;
+    }
+
+}
+
+
+/* ==========================================================================
+   22. RESPONSIVIDADE | celular (até 740px)
+   ========================================================================== */
+
+@media (max-width:740px) {
+    html {
+        scroll-padding-top: 78px;
+    }
+
+    .nav {
+        min-height: 70px;
+    }
+
+    .brand img {
+        width: 33px;
+        height: 38px;
+    }
+
+    .wordmark strong {
+        font-size: 18px;
+    }
+
+    .wordmark span {
+        font-size: 7px;
+    }
+
+    .menu {
+        display: block;
+    }
+
+    .navlinks {
+        display: none;
+        position: absolute;
+        top: 69px;
+        left: 0;
+        right: 0;
+        background: var(--paper);
+        padding: 18px var(--gutter) 25px;
+        flex-direction: column;
+        align-items: stretch;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .navlinks.open {
+        display: flex;
+    }
+
+    .navlinks a {
+        padding: 8px 0;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+
+    .hero-copy {
+        padding: 45px var(--gutter) 27px;
+    }
+
+    .hero h1 {
+        font-size: clamp(55px,12vw,76px);
+    }
+
+    .hero .lede {
+        margin: 20px 0 24px;
+    }
+
+    .hero-art {
+        padding: 17px var(--gutter) 38px;
+    }
+
+    .portrait-shell {
+        min-height: 0;
+        height: 370px;
+        max-width: 430px;
+        width: 88%;
+    }
+
+    .hero-portrait {
+        height: 100%;
+    }
+
+    .portrait-caption {
+        left: -14px;
+        bottom: 14px;
+        padding: 10px 16px;
+    }
+
+    .portrait-caption b {
+        font-size: 21px;
+    }
+
+    .strip .wrap {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        padding-block: 20px;
+    }
+
+    .strip div div {
+        padding: 0 12px;
+    }
+
+    .strip div div:last-child {
+        grid-column: 1/-1;
+        border-left: 0;
+        border-top: 1px solid var(--line);
+        padding: 10px 0 0;
+    }
+
+    .strip strong {
+        font-size: 21px;
+    }
+
+    .intro-grid,.needs .heading,.tech .wrap,.space .wrap,.session .wrap,.course .wrap,.gift .wrap,.faq .wrap {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .intro-grid .right {
+        padding: 0;
+    }
+
+    .mark {
+        width: 68px;
+        margin-top: 10px;
+    }
+
+    .need {
+        grid-template-columns: 28px 1fr;
+        gap: 8px 12px;
+        padding: 17px 0;
+    }
+
+    .need p {
+        grid-column: 2;
+    }
+
+    .need h3 {
+        font-size: 24px;
+    }
+
+    .gallery img {
+        height: 330px;
+    }
+
+    .gallery button:nth-child(2) img {
+        height: 255px;
+    }
+
+    .course-mark {
+        min-height: 240px;
+        max-width: 320px;
+        width: 100%;
+        margin: auto;
+    }
+
+    .voucher-stage {
+        min-height: 290px;
+    }
+
+    .gift .wrap {
+        gap: 30px;
+    }
+
+    .faq summary {
+        font-size: 20px;
+    }
+
+    .contact .contact-links {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    footer .top,footer .bottom {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    footer .links {
+        gap: 15px;
+    }
+
+    .wa-float {
+        bottom: 14px;
+        right: 14px;
+        width: 46px;
+        height: 46px;
+    }
+
+    .section {
+        padding-block: 62px;
+    }
+
+}
+
+
+/* ==========================================================================
+   23. RESPONSIVIDADE | celulares estreitos (até 360px)
+   ========================================================================== */
+
+@media (max-width:360px) {
+    .brand {
+        gap: 7px;
+    }
+
+    .wordmark strong {
+        font-size: 15px;
+    }
+
+    .wordmark span {
+        font-size: 6px;
+    }
+
+    .hero h1 {
+        font-size: 49px;
+    }
+
+    .portrait-shell {
+        height: 310px;
+    }
+
+}
+
+
+/* ==========================================================================
+   24. ACESSIBILIDADE | respeita preferência por movimento reduzido
+   ========================================================================== */
+
+@media (prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation: none !important;
+    }
+
+    .js .reveal {
+        opacity: 1;
+        transform: none;
+    }
+
+}
+
